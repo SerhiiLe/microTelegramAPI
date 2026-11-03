@@ -20,7 +20,7 @@
 	#define LOG_TELEGRAM_API(func, ...) ;
 #endif
 
-#ifdef ESP32
+#ifdef INC_FREERTOS_H
 	#define TELEGRAM_DELAY vTaskDelay
 #else
 	#define TELEGRAM_DELAY delay
@@ -518,7 +518,7 @@ class TelegramAPI {
 
 			DeserializationError error = deserializeJson(responseDoc, response.c_str());
 			if (error) {
-			    LOG_TELEGRAM_API(printf_P, PSTR("deserializeJson() failed: %s\n"), error.f_str());
+			    LOG_TELEGRAM_API(printf_P, PSTR("deserializeJson() failed: %s\n"), error.c_str());
 				continue;
 			}
 
