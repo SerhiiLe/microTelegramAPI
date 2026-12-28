@@ -26,7 +26,8 @@
 // Below is a block as an example of describing the TinyGSM transport; similarly, you can connect other transport, for example, EthernetClient and ArduinoHttpClient
 #ifdef USE_GSM
 
-#define Serial1 gsmSerial
+#define gsmSerial Serial1
+#define MODEM_UART_BAUD 9600
 #define PIN_gsmTX 17 // RX SM800L 4
 #define PIN_gsmRX 16 // TX SM800L 5
 

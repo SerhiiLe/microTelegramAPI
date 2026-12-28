@@ -1,5 +1,5 @@
-#ifndef TELEGRAMAPI_H
-#define TELEGRAMAPI_H
+#ifndef TELEGRAM_ESP_H
+#define TELEGRAM_ESP_H
 
 #include "TelegramAPI.h"
 
@@ -8,36 +8,31 @@
 #include <ESP8266WiFi.h>
 #include <WiFiClientSecure.h>
 #include <WiFiClientSecureBearSSL.h>
-
-class TelegramESP : public TelegramAPI<BearSSL::WiFiClientSecure> {
+using TelegramESPClient = BearSSL::WiFiClientSecure;
 
 #else // ESP32 Family
 
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
-
-class TelegramESP : public TelegramAPI<WiFiClientSecure> {
+using TelegramESPClient = WiFiClientSecure;
 
 #endif
 
-public:
+// Base-from-member: гарантирует, что client создаётся раньше TelegramAPI и уничтожается позже
+struct TelegramESPClientHolder {
+    TelegramESPClient client;
+};
 
-    TelegramESP() : TelegramAPI(client) {
+class TelegramESP : private TelegramESPClientHolder, public TelegramAPI<TelegramESPClient> {
+public:
+    using TelegramESPClientHolder::client;
+
+    TelegramESP() : TelegramESPClientHolder(), TelegramAPI<TelegramESPClient>(client) {
         client.setInsecure();
         #if defined(ESP8266)
-        client.setBufferSizes(512, 512);
+        client.setBufferSizes(1024, 512);
         #endif
     }
-
-
-    #if defined(ESP8266)
-    BearSSL::WiFiClientSecure client;
-    #else // ESP32
-    WiFiClientSecure client;
-    #endif
-
-private:
-
 };
 
 #endif

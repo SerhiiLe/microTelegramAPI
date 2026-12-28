@@ -3,7 +3,7 @@
 [![PlatformIO](https://img.shields.io/badge/PlatformIO-Compatible-orange.svg)](https://platformio.org/)
 [![Framework](https://img.shields.io/badge/Framework-Arduino-blue.svg)](https://www.arduino.cc/)
 [![License: LGPL 3.0](https://img.shields.io/badge/License-LGPL_3.0-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](library.properties)
+[![Version](https://img.shields.io/badge/version-1.2.2-blue.svg)](library.properties)
 
 **English version** | [Русская версия](README.md)
 
@@ -324,11 +324,11 @@ Helper methods:
 ```cpp
 // Check if chat ID is allowed
 bool ok = bot.isWhitelisted(msg.chatId);                          // uses bot.whiteList
-bool ok = TelegramAPI::isWhitelisted(msg.chatId, "11111,22222");  // uses explicit string
+bool ok = TelegramESP::isWhitelisted(msg.chatId, "11111,22222");  // uses explicit string
 
 // Extract first ID
 int64_t firstId = bot.extractFirstNumber();                       // from bot.whiteList
-int64_t firstId = TelegramAPI::extractFirstNumber("11111,22222");
+int64_t firstId = TelegramESP::extractFirstNumber("11111,22222");
 
 // Command matching (handles commands with or without '/')
 if (bot.is_command(msg.text, "help")) { ... } // matches "help" and "/help"

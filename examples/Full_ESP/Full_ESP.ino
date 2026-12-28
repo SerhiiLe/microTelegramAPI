@@ -119,7 +119,7 @@ void loop() {
 
   // Если произошла ошибка при обращении к телеграм, то отложить следующий опрос на 5 минут (5*60=300)
   // If an error occurs when accessing Telegram, delay the next request for 5 minutes (5 * 60 = 300).
-  // if (bot.checkMessage() < 1 ) bot.setNext(300);
+  // if (bot.checkMessage() < 0) bot.setNext(300);
 
   // Отправлять сообщения каждые 60 секунд
   // Send messages every 60 seconds
